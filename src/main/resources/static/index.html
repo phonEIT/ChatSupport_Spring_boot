@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<title>Gemini Spring Boot Demo</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<div class="chat-app-container">
+		<div class="sidebar">
+			<h2>Cuộc Trò Chuyện</h2>
+			<ul class="chat-list" id="chatList">
+                <!-- Nội dung sẽ được tải động từ CSDL -->
+			</ul>
+            
+            <!-- Khu vực chứa các nút hành động -->
+            <div class="sidebar-actions">
+                <button class="new-chat-btn" id="newChatBtn">+ Chat mới</button>
+                <button class="delete-chat-btn" id="deleteChatBtn">Xóa Phiên</button> 
+            </div>
+		</div>
+
+		<div class="main-chat-area">
+			<h1>Hỏi AI Tư Vấn Sản Phẩm</h1>
+			<div class="chat-messages" id="chatMessages">
+				<!-- Tin nhắn sẽ được tải động -->
+			</div>
+
+			<div class="input-area">
+				<textarea id="promptInput" placeholder="Nhập câu hỏi của bạn..."></textarea>
+				<button id="submitBtn">Gửi</button>
+				<div id="loadingIndicator" style="display: none">Đang xử lý...</div>
+			</div>
+		</div>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>

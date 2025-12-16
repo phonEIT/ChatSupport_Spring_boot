@@ -1,0 +1,229 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f0f2f5; 
+  display: flex; 
+  height: 100vh; 
+  overflow: hidden; 
+}
+
+/* Container chính cho ứng dụng chat */
+.chat-app-container {
+  display: flex; 
+  width: 100%;
+  height: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  background-color: #fff;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  overflow: hidden; 
+}
+
+/* Thanh bên trái - Danh sách cuộc trò chuyện */
+.sidebar {
+  width: 280px; 
+  background-color: #f7f7f7;
+  border-right: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column; 
+}
+
+.sidebar h2 {
+  font-size: 1.2em;
+  padding: 15px;
+  margin: 0;
+  border-bottom: 1px solid #e0e0e0;
+  color: #333;
+  text-align: center;
+}
+
+.chat-list {
+  flex-grow: 1; 
+  overflow-y: auto; 
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.chat-list li {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-list li:hover {
+  background-color: #e9e9e9;
+}
+
+.chat-list li.active {
+  background-color: #007bff; 
+  font-weight: bold;
+  color: white; 
+}
+
+.chat-list li.active .chat-list-item-time {
+    color: #cccccc; 
+}
+
+.chat-list-item-title {
+  flex-grow: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.9em;
+}
+
+.chat-list-item-time {
+  font-size: 0.7em;
+  color: #888;
+  margin-left: 10px;
+}
+
+/* Khu vực chứa các nút hành động (Tạo mới và Xóa) */
+.sidebar-actions {
+    display: flex;
+    flex-direction: column; 
+    gap: 10px; 
+    padding: 15px;
+    border-top: 1px solid #e0e0e0;
+    margin-top: auto; 
+}
+
+.new-chat-btn,
+.delete-chat-btn {
+    padding: 10px 15px; 
+    border-radius: 6px;
+    font-size: 1em;
+    width: 100%;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    border: none;
+}
+
+.new-chat-btn {
+    background-color: #007bff;
+    color: white;
+}
+
+.new-chat-btn:hover {
+    background-color: #0056b3;
+}
+
+.delete-chat-btn {
+    background-color: #dc3545; /* Màu đỏ */
+    color: white;
+}
+
+.delete-chat-btn:hover {
+    background-color: #c82333;
+}
+
+/* Khu vực chat chính */
+.main-chat-area {
+  flex-grow: 1; 
+  display: flex;
+  flex-direction: column; 
+}
+
+.main-chat-area h1 {
+    font-size: 1.5em;
+    padding: 15px 20px 0;
+    margin: 0;
+    text-align: center;
+}
+
+.chat-messages {
+  flex-grow: 1; 
+  padding: 20px;
+  overflow-y: auto; 
+  background-color: #fcfcfc;
+}
+
+.chat-message {
+  margin-bottom: 15px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.chat-message.user {
+  justify-content: flex-end; 
+}
+
+.chat-message.gemini {
+  justify-content: flex-start; 
+}
+
+.message-bubble {
+  max-width: 70%;
+  padding: 12px 18px;
+  border-radius: 20px;
+  position: relative;
+  word-wrap: break-word; 
+  white-space: pre-wrap; 
+}
+
+.chat-message.user .message-bubble {
+  background-color: #007bff;
+  color: white;
+  border-bottom-right-radius: 5px; 
+}
+
+.chat-message.gemini .message-bubble {
+  background-color: #e0e0e0;
+  color: #333;
+  border-bottom-left-radius: 5px; 
+}
+
+/* Khu vực nhập liệu ở dưới */
+.input-area {
+  padding: 15px 20px;
+  border-top: 1px solid #e0e0e0;
+  background-color: #f7f7f7;
+  display: flex;
+  align-items: center;
+}
+
+#promptInput {
+  flex-grow: 1; 
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 25px;
+  font-size: 1em;
+  resize: none; 
+  margin-right: 10px;
+  min-height: 40px; 
+  max-height: 100px; 
+  overflow-y: auto; 
+}
+
+/* Nút Gửi */
+#submitBtn {
+  background-color: #dc3545; 
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 1.1em; 
+  padding: 12px 22px; 
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#submitBtn:hover {
+  background-color: #c82333; 
+}
+
+#loadingIndicator {
+  margin-left: 10px;
+  font-style: italic;
+  color: #666;
+  font-size: 0.9em;
+}
